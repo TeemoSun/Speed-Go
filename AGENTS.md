@@ -36,6 +36,7 @@ Typical dev loop: run Go server on :8080, then `npm run dev` and edit `web/src/`
 
 ## Gotchas & rules
 
+- Enable the repository checks with `git config core.hooksPath .githooks`. Keep local packaging files and generated downloads under ignored `packaging/` or `artifacts/` directories. The publication workflow checks the committed tree before building the image.
 - **`web/dist` is git-tracked and embedded into the binary** (`//go:embed all:dist`). After changing frontend code, run `npm run build` before `go build`, or the binary serves stale assets. Don't hand-edit `dist/`.
 - **No CGO**: SQLite is pure Go (`modernc.org/sqlite`) so the binary cross-compiles with `CGO_ENABLED=0`. Never add CGO-dependent dependencies.
 - **GeoIP `.mmdb` files are gitignored**. Locally the server looks for `./data/GeoLite2-City.mmdb` + `GeoLite2-ASN.mmdb` (fallbacks: `/data`, `/app/geoip`, `./geoip`). It starts without them, but geo/ISP fields stay empty.

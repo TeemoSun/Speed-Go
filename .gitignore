@@ -1,6 +1,8 @@
 # Go Binaries and Build Artifacts
 bin/
 build/
+/artifacts/
+/packaging/
 
 *.exe
 *.exe~

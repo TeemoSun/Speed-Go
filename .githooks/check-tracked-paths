@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ $# -eq 0 ]]; then
+  source_paths=(ls-files --cached -z)
+else
+  source_paths=(ls-tree -r --name-only -z "$1")
+fi
+
+if git "${source_paths[@]}" | git check-ignore --no-index --stdin -z >/dev/null; then
+  printf '%s\n' 'Tracked local files found. Check the ignore rules before committing or publishing.' >&2
+  exit 1
+else
+  statuses=("${PIPESTATUS[@]}")
+  [[ "${statuses[0]}" -eq 0 && "${statuses[1]}" -eq 1 ]]
+fi

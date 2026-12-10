@@ -6,6 +6,10 @@
 # Binaries & build artifacts
 speedgo
 speedgo-*
+bin/
+build/
+artifacts/
+packaging/
 
 # Databases & local data
 data/
@@ -27,9 +31,10 @@ data/
 *.key
 *.crt
 
-# Node & Frontend build caches
+# Node & Frontend build outputs and caches
 web/node_modules
 web/.vite
+web/dist
 
 # Logs & temp files
 *.log
